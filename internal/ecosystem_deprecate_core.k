@@ -1,4 +1,4 @@
-namespace core;
+namespace ecosystem_deprecate_core;
 
 import std;
 

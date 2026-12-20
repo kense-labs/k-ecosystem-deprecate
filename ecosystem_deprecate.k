@@ -1,7 +1,7 @@
 namespace ecosystem_deprecate;
 
 import std;
-import .internal.core;
+import .internal.ecosystem_deprecate_core;
 
 struct SunsetRecord {
     deprecated: bool = false,
@@ -24,7 +24,7 @@ fn deprecate_diagnostic(rc: i64) -> const u8[:] {
 
 fn record_sunset(rec: SunsetRecord&, notice_day: i64, sunset_day: i64) -> SunsetOutcome {
     if rec.deprecated {
-        return SunsetOutcome { ok: false, rc: 1, grace_days: core::grace_days(rec.notice_day, rec.sunset_day) };
+        return SunsetOutcome { ok: false, rc: 1, grace_days: ecosystem_deprecate_core::grace_days(rec.notice_day, rec.sunset_day) };
     }
     if notice_day < 0 {
         return SunsetOutcome { ok: false, rc: 2, .. };
@@ -35,5 +35,5 @@ fn record_sunset(rec: SunsetRecord&, notice_day: i64, sunset_day: i64) -> Sunset
     rec.deprecated = true;
     rec.notice_day = notice_day;
     rec.sunset_day = sunset_day;
-    return SunsetOutcome { ok: true, rc: 0, grace_days: core::grace_days(notice_day, sunset_day) };
+    return SunsetOutcome { ok: true, rc: 0, grace_days: ecosystem_deprecate_core::grace_days(notice_day, sunset_day) };
 }
