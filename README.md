@@ -1,6 +1,6 @@
 # k-ecosystem-deprecate
 
-K1996 · 弃用周期登记 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1996 · 弃用周期登记 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 包弃用与日落周期登记器，强制日落日至少晚于公告日 30 天并禁止重复弃用覆盖已登记日落计划。
 
@@ -11,7 +11,7 @@ K1996 · 弃用周期登记 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ecosystem_deprecate;`：
 
 ```sh
-k add kense-labs/k-ecosystem-deprecate --version "^0.1.0"
+k add kense-labs/k-ecosystem-deprecate --version "^0.1.1"
 k lock
 k audit
 ```
