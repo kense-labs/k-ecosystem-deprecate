@@ -1,0 +1,8 @@
+{
+  "scope": "包弃用与日落周期登记器，强制日落日至少晚于公告日 30 天并禁止重复弃用覆盖已登记日落计划。",
+  "domain": "重复弃用状态与日落缓冲期边界共 16 组弃用周期验证。",
+  "mutant": [
+    "    if sunset_day - notice_day < 30 {",
+    "    if sunset_day <= notice_day {"
+  ]
+}
