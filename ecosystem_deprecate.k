@@ -15,14 +15,14 @@ struct SunsetOutcome {
     grace_days: i64  = 0,
 }
 
-fn deprecate_diagnostic(rc: i64) -> const u8[:] {
+inline fn deprecate_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "package_already_deprecated"; }
     if rc == 2 { return "negative_notice_day"; }
     return "sunset_grace_period_under_30_days";
 }
 
-fn record_sunset(rec: SunsetRecord&, notice_day: i64, sunset_day: i64) -> SunsetOutcome {
+inline fn record_sunset(rec: SunsetRecord&, notice_day: i64, sunset_day: i64) -> SunsetOutcome {
     if rec.deprecated {
         return SunsetOutcome { ok: false, rc: 1, grace_days: ecosystem_deprecate_core::grace_days(rec.notice_day, rec.sunset_day) };
     }
